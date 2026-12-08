@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1330">
+<title>11 giờ đêm</title>
+<meta name="claude:search" content="Game nhắn tin trên điện thoại với JK, một idol K-pop hư cấu. Người chơi đọc tin nhắn hiện dần, chọn câu trả lời rẽ nhánh qua 30 ngày, và có thể chat tự do với JK qua AI. Giao diện tối màu đêm khuya giống ứng dụng nhắn tin, có tranh minh hoạ vẽ riêng.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thì thầm lúc nửa đêm, dịu dàng, riêng tư
+   IDEA: một chiếc điện thoại lúc 11 giờ đêm, màn hình khoá có tin nhắn từ "Bánh mật ong"
+   PICTURE: tranh minh hoạ vẽ tay của JK và những khoảnh khắc anh gửi
+   COLOUR and TYPE: xanh đêm sâu, vàng trăng cho tin của bạn, hồng phấn điểm nhấn; Be Vietnam Pro + Patrick Hand viết tay
+   LAYOUT: một cột như điện thoại, header dính trên, ô chat cuộn, lựa chọn trượt lên từ dưới */
+:root{color-scheme:dark;--bg:#0f1330;--bg2:#161b44;--card:#1c2253;--jk:#262d63;--ink:#eef0ff;--mute:#a3a8d6;--moon:#ffd77a;--moonink:#21183a;--pink:#ff8fae;--line:#2b3270}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#070a1f;color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+.app{position:relative;height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);overflow:hidden;box-shadow:0 0 60px #000}
+.scr{position:absolute;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+/* Home */
+#home{overflow-y:auto;background:radial-gradient(120% 60% at 80% 0%,#3b2d72 0%,transparent 60%),radial-gradient(90% 50% at 0% 10%,#203a7a 0%,transparent 60%),var(--bg);padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 28px)}
+.clock{text-align:center;font-weight:300;font-size:clamp(64px,22vw,92px);line-height:1;letter-spacing:-2px}
+.date{text-align:center;color:var(--mute);margin:6px 0 22px}
+.moon{position:absolute;top:calc(env(safe-area-inset-top) + 18px);right:22px;width:38px;height:38px;border-radius:50%;box-shadow:-9px 6px 0 0 var(--moon);transform:rotate(-20deg);opacity:.9;pointer-events:none}
+.notif{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #ffffff1f;border-radius:20px;padding:12px 14px;margin-bottom:26px}
+.notif .av{width:44px;height:44px}
+.notif b{display:block;font-size:15px}.notif small{color:var(--mute);font-size:13px}
+.notif p{margin:2px 0 0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+h2{font-size:20px;margin:26px 0 12px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--jk)}
+.av svg{width:100%;height:100%;display:block}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;min-height:96px}
+.tile b{display:block;font-size:15px}.tile small{color:var(--mute);font-size:13px;line-height:1.35;display:block;margin-top:4px}
+.tile.ai{background:linear-gradient(140deg,#3a2f80,#7a3f78)}
+.st{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.st .num{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:#ffffff12;color:var(--mute)}
+.st.play .num{background:var(--moon);color:var(--moonink)}
+.st b{display:block;font-size:15px}.st small{display:block;color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#ffffff14;color:var(--mute);margin-top:6px}
+.st.play .tag{background:#ffd77a26;color:var(--moon)}
+.bar{height:6px;border-radius:9px;background:#ffffff14;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--moon);border-radius:9px}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:28px;line-height:1.5}
+.foot button{background:none;border:0;color:var(--moon);text-decoration:underline;padding:4px}
+/* Chat */
+.hd{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#0f1330ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
+.back{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;border-radius:12px}
+.hd .who{flex:1;line-height:1.25}.hd .who b{font-size:16px}.hd .who small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .who small.typing{color:var(--moon)}
+.hd .aff{font-size:13px;color:var(--pink);padding:6px 10px;border-radius:99px;background:#ff8fae1a;white-space:nowrap}
+.body{flex:1;overflow-y:auto;padding:14px 12px 18px;display:flex;flex-direction:column;gap:4px;overscroll-behavior:contain}
+.row{display:flex;gap:8px;align-items:flex-end;max-width:86%}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.row.jk .av{width:30px;height:30px}
+.row.jk+.row.jk .av{visibility:hidden}
+.row.jk+.row.jk,.row.me+.row.me{margin-top:-1px}
+.b{padding:9px 13px;border-radius:20px;background:var(--jk);white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .22s ease-out}
+.row.me .b{background:var(--moon);color:var(--moonink)}
+.row.jk .b{border-bottom-left-radius:6px}.row.me .b{border-bottom-right-radius:6px}
+@keyframes pop{from{transform:translateY(6px) scale(.96);opacity:0}}
+.sys{align-self:center;text-align:center;color:var(--mute);font-size:13px;margin:10px 0 4px;max-width:90%}
+.time{align-self:center;font-size:12px;color:var(--mute);background:#ffffff0d;padding:2px 10px;border-radius:99px;margin:12px 0 6px}
+.narr{align-self:center;text-align:center;font-style:italic;color:#cfd2f5;font-size:15px;max-width:88%;margin:8px 0;padding:8px 14px;border-left:2px solid var(--pink);border-right:2px solid var(--pink);border-radius:10px;background:#ff8fae0d;animation:pop .3s}
+.day{align-self:stretch;display:flex;align-items:center;gap:10px;color:var(--moon);font-weight:600;font-size:14px;margin:22px 0 6px}
+.day::before,.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.ph{margin:0;width:min(220px,62vw);border-radius:18px;overflow:hidden;background:var(--jk);animation:pop .3s}
+.ph svg{display:block;width:100%;aspect-ratio:4/5}
+.ph figcaption{padding:8px 12px;font-size:14px}
+.voice{background:var(--jk);border-radius:20px;padding:10px 13px;width:min(250px,66vw);animation:pop .22s}
+.voice .wave{display:flex;align-items:center;gap:3px;height:26px}
+.voice .wave i{flex:1;background:var(--moon);border-radius:2px;opacity:.8}
+.voice .wave span{flex:none;font-size:12px;color:var(--mute);margin-right:6px}
+.voice p{margin:6px 0 0;font-size:14px;color:#d8dbff;font-style:italic}
+.tr{display:block;font-size:13px;color:#b9bdf0;margin-top:3px;line-height:1.4}
+.songw{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.song{display:flex;gap:10px;align-items:center;background:#1a1f4a;border:1px solid var(--line);border-radius:18px;padding:10px 14px;color:var(--ink);text-decoration:none;width:min(250px,66vw);animation:pop .22s}
+.song .disc{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffd77a 0 18%,#2b2f5e 20% 100%);color:#0f1330;font-weight:700}
+.song b{display:block;font-size:15px}.song small{display:block;font-size:12px;color:var(--mute)}
+.dots{display:inline-flex;gap:4px;padding:13px 14px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ft{padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line);background:var(--bg2)}
+.ft:empty{display:none}
+.choices{display:flex;flex-direction:column;gap:8px;animation:pop .25s}
+.choices button,.btn{min-height:46px;border-radius:16px;border:1px solid var(--moon);background:transparent;padding:10px 14px;text-align:left;font-size:15px}
+.choices button:active{background:var(--moon);color:var(--moonink)}
+.btn.p{background:var(--moon);color:var(--moonink);border-color:var(--moon);font-weight:600;text-align:center;width:100%}
+.btn.g{border-color:var(--line);text-align:center;width:100%}
+.end{text-align:center;color:var(--mute);font-size:14px;display:flex;flex-direction:column;gap:8px}
+.end b{color:var(--ink);font-size:16px}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.inp{display:flex;gap:8px}
+.inp input{flex:1;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.inp button{width:46px;height:46px;border-radius:50%;border:0;background:var(--moon);color:var(--moonink);font-size:20px;font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px}
+/* Sheet */
+.sheet{position:absolute;inset:0;background:#0009;display:none;align-items:flex-end;z-index:5}
+.sheet.on{display:flex}
+.sheet .in{width:100%;max-height:88%;overflow-y:auto;background:var(--bg2);border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+.sheet p{color:#d3d6f6}
+.sheet label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+.sheet input[type=text],.sheet select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px}
+.sw input{width:22px;height:22px;accent-color:var(--moon)}
+.prof{display:flex;gap:14px;align-items:center;margin-bottom:10px}.prof .av{width:84px;height:84px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;margin:12px 0}dt{color:var(--mute)}dd{margin:0}
+.row2{display:flex;gap:8px;margin-top:18px}.row2>*{flex:1}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.mem{list-style:none;padding:0;margin:8px 0;max-height:40vh;overflow:auto}.mem li{display:flex;gap:8px;align-items:center;padding:8px 10px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.06);font-size:14px}.mem li span{flex:1}.mem li button{border:0;background:none;color:var(--pink);font-size:16px;cursor:pointer;padding:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="scr on" id="home">
+    <div class="moon"></div>
+    <div class="clock" id="clock">23:00</div>
+    <div class="date" id="date"></div>
+    <button class="notif" id="notif"><div class="av" data-av></div><div><b>Anh hộp cơm 🍱 <small id="nTime">bây giờ</small></b><p id="nText">Xin lỗi em, anh nhắn muộn quá...</p></div></button>
+    <div class="tiles">
+      <button class="tile ai" id="goAI"><b>Chat với JK</b><small id="aiStatus">Nhắn tự do, JK trả lời bằng AI</small></button>
+      <button class="tile" id="goProf"><b>Hồ sơ JK</b><small>Em út, hát chính nhóm B</small></button>
+    </div>
+    <h2>Câu chuyện</h2>
+    <div id="list"></div>
+    <div class="foot">JK, nhóm B và mọi nhân vật trong game đều là hư cấu.<br>Ảnh trong game là tranh minh hoạ vẽ riêng.<br><button id="goSet">Cài đặt</button></div>
+  </section>
+
+  <section class="scr" id="chat">
+    <div class="hd"><button class="back" data-back aria-label="Quay lại">‹</button><div class="av" data-av></div><div class="who"><b>JK</b><small id="cSub">đang hoạt động</small></div><span class="aff" id="aff">♥ 0</span></div>
+    <div class="body" id="cBody"></div>
+    <div class="ft" id="cFt"></div>
+  </section>
+
+  <section class="scr" id="ai">
+    <div class="hd"><button class="back" data-back aria-label="Quay lại">‹</button><div class="av" data-av></div><div class="who"><b>JK</b><small id="aSub"></small></div></div>
+    <div class="body" id="aBody"></div>
+    <div class="ft"><div class="chips" id="chips"></div><form class="inp" id="aForm"><input id="aIn" type="text" placeholder="Nhắn cho JK..." autocomplete="off" maxlength="600" enterkeyhint="send"><button aria-label="Gửi">↑</button></form></div>
+  </section>
+
+  <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+</div>
+<script src="config.js"></script>
+<script src="art.js"></script>
+<script src="story1.js"></script>
+<script src="stories/more-a.js"></script>
+<script src="stories/more-b.js"></script>
+<script src="stories/more-c.js"></script>
+<script src="stories/more-d.js"></script>
+<script src="stories/more-e.js"></script>
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
