@@ -62,8 +62,8 @@ J: 크레딧에 우리 이름 같이 있어요 || Tên hai đứa nằm cạnh n
 (window.SDATA = window.SDATA || {})['dong-nghiep'] = { title: 'Đồng nghiệp mới', days: [
 { t: 'Bàn bên cạnh', s: `
 # 09:05
-N: Thế giới khác: Kang Junki chưa từng làm idol. Anh là nhân viên mới vừa chuyển vào phòng Marketing, ngồi ngay bàn bên bạn.
-J: 안녕하세요, 오늘부터 옆자리 강준기입니다. 출입증을 또 놓고 왔어요... || Chào em, từ hôm nay anh là Kang Junki ngồi bàn bên. Anh lại quên thẻ ra vào rồi...
+N: Thế giới khác: JK chưa từng làm idol. Anh là nhân viên mới vừa chuyển vào phòng Marketing, ngồi ngay bàn bên bạn.
+J: 안녕하세요, 오늘부터 옆자리에 앉게 된 JK입니다. 출입증을 또 놓고 왔어요... || Chào em, từ hôm nay anh là JK ngồi bàn bên. Anh lại quên thẻ ra vào rồi...
 ? Đợi chút, em ra mở cửa cho{+1} / Ngày đầu đã quên thẻ à ㅋㅋ{+1}
 1| J: 감사합니다. 커피로 갚을게요 || Cảm ơn em. Anh sẽ trả bằng cà phê
 2| J: 첫날이라 긴장해서요 ㅋㅋ || Ngày đầu hồi hộp quá ㅋㅋ
@@ -77,7 +77,7 @@ J: 아직 사무실이에요? 불 켜진 데가 우리 자리밖에 없네요 ||
 # 08:50
 N: Sáng thứ Hai, trên bàn bạn có một ly americano đá, dán note: "월요일 화이팅 (Thứ Hai cố lên)".
 J: 커피 누가 놓고 갔는지 궁금하죠? || Em tò mò ai để cà phê đúng không?
-? Rõ quá rồi đó Junki{+2} / Ai vậy nhỉ?{+1}
+? Rõ quá rồi đó anh JK{+2} / Ai vậy nhỉ?{+1}
 1| J: 들켰다 ㅋㅋ || Bị lộ rồi ㅋㅋ
 2| J: 비밀이에요. 근데 옆자리 사람일 확률 99% ㅋㅋ || Bí mật. Nhưng 99% là người ngồi bàn bên ㅋㅋ
 # 18:40
@@ -123,7 +123,7 @@ J: 이유 말한다고 했죠 || Anh hứa sẽ nói lí do mà
 (window.SDATA = window.SDATA || {})['sap-dat'] = { title: 'Hôn ước sắp đặt', days: [
 { t: 'Buổi xem mắt', s: `
 # 22:00
-N: Thế giới khác: gia đình bạn và tập đoàn nhà họ Kang muốn hai người đính hôn để hợp tác. Buổi xem mắt kéo dài 40 phút, Kang Junki nói đúng 3 câu.
+N: Thế giới khác: gia đình bạn và tập đoàn nhà JK muốn hai người đính hôn để hợp tác. Buổi xem mắt kéo dài 40 phút, JK nói đúng 3 câu.
 J: 오늘 자리, 저도 원한 거 아니에요 || Buổi hôm nay, anh cũng không muốn
 J: 계약으로 생각하죠. 서로 간섭하지 않기 || Cứ coi như hợp đồng. Không can thiệp vào nhau
 ? Đồng ý{0} / Anh lúc nào cũng lạnh lùng vậy à?{+1}
@@ -137,7 +137,7 @@ J: 아, 그리고 새우 알레르기 있죠? 오늘 코스에 새우 있어서 
 `},
 { t: 'Bữa tiệc gia đình', s: `
 # 23:15
-N: Tiệc mừng thọ ông nội nhà họ Kang. Mọi người nhìn bạn soi mói. JK đứng cạnh suốt buổi, trả lời thay mọi câu hỏi khó.
+N: Tiệc mừng thọ ông nội nhà JK. Mọi người nhìn bạn soi mói. JK đứng cạnh suốt buổi, trả lời thay mọi câu hỏi khó.
 J: 오늘 고생했어요. 우리 집 사람들 원래 저래요 || Hôm nay em vất vả rồi. Người nhà anh vốn như vậy
 ? Anh bảo không can thiệp mà{+2} / Cảm ơn anh đã đỡ lời{+1}
 1| J: 그건... 계약 위반 아니에요. 예외 조항이에요 || Cái đó... không phải vi phạm. Là điều khoản ngoại lệ

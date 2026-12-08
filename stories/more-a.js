@@ -92,8 +92,8 @@ J: 기간: 정하지 않음 || Thời hạn: không giới hạn
 # 22:15
 N: Bạn vừa đáp xuống Incheon để thăm bà ngoại, xin công ty nghỉ phép một tuần. Điện thoại báo tin nhắn từ một số Hàn Quốc lạ.
 J: 혹시... 옛날에 인천 할머니 댁 옆집 살던 애 맞아? || Có phải... là đứa nhỏ hồi xưa ở cạnh nhà bà ngoại ở Incheon không?
-J: 나 준기야. 맨날 같이 떡볶이 먹던 || Anh là Junki đây. Đứa ngày nào cũng ăn tteokbokki với em
-? Junki?! Cậu bé hay hát ngoài sân?{+2} / Sao anh có số em?{+1}
+J: 나야, JK. 맨날 같이 떡볶이 먹던 || Anh đây, JK. Đứa ngày nào cũng ăn tteokbokki với em
+? JK?! Anh bé hay hát ngoài sân?{+2} / Sao anh có số em?{+1}
 1| J: 응 그 애가 이제 가수야 ㅋㅋ || Ừ, đứa đó giờ thành ca sĩ rồi ㅋㅋ
 2| J: 할머니께서 주셨어. 네가 온다고 하셔서 || Bà ngoại em cho đó. Bà bảo em sắp về
 J: 기억나? 열 살 때 한 약속 || Em còn nhớ lời hứa năm 10 tuổi không?

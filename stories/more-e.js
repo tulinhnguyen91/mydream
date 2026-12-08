@@ -2,7 +2,7 @@
 (window.SDATA = window.SDATA || {})['da-nang'] = { title: 'Mùa hè Đà Nẵng', days: [
 { t: 'Vị khách bí ẩn', s: `
 # 21:00
-N: Bạn xin nghỉ phép về Đà Nẵng, nhận làm hướng dẫn viên tự do cho vui. Khách đặt tour 5 ngày, tên trong đơn: "Kang". Đội mũ, đeo khẩu trang, nói tiếng Việt bập bẹ.
+N: Bạn xin nghỉ phép về Đà Nẵng, nhận làm hướng dẫn viên tự do cho vui. Khách đặt tour 5 ngày, tên trong đơn: "J.". Đội mũ, đeo khẩu trang, nói tiếng Việt bập bẹ.
 J: 가이드님, 내일 일정 뭐예요? || Hướng dẫn viên ơi, lịch mai là gì?
 J: 아, 그리고... 사람 많은 데는 빼 주세요 || À, và... bỏ giúp anh mấy chỗ đông người nhé
 ? Anh là người nổi tiếng à?{+1} / Được, em biết vài chỗ vắng{+2}
@@ -28,10 +28,10 @@ N: Ở chợ Hàn, một nhóm nữ sinh hét lên: "JK! Là JK nhóm B!" Bạn 
 J: 미안해요. 속여서 || Xin lỗi em. Vì đã giấu
 ? Em đoán từ hôm qua rồi{+2} / Sao anh không nói?{+1}
 1| J: 그런데도 모른 척해 줬어요? || Vậy mà em vẫn giả vờ không biết?
-2| J: 그냥 강 씨로 있고 싶었어요. 하루라도 || Anh chỉ muốn làm "anh Kang" thôi. Dù chỉ một ngày
+2| J: 그냥 평범한 손님으로 있고 싶었어요. 하루라도 || Anh chỉ muốn làm "anh khách du lịch" thôi. Dù chỉ một ngày
 J: 오토바이 처음 타 봤어요. 무서웠는데 재밌었어요 ㅋㅋ || Lần đầu ngồi xe máy. Sợ nhưng vui ㅋㅋ
 J: 이제 말 놓아도 돼요? 너랑 더 가까워지고 싶어 || Giờ anh nói chuyện thân mật được không? Anh muốn gần em hơn
-? Được, anh Kang{+2} / Tuỳ anh{+1}
+? Được, anh khách du lịch{+2} / Tuỳ anh{+1}
 1| J: ㅋㅋㅋ 그 이름 좋다 || ㅋㅋㅋ Anh thích cái tên đó
 2| J: 그럼 놓을게. 고마워 || Vậy anh nói nhé. Cảm ơn em
 `},
@@ -60,7 +60,7 @@ N: Trong túi bánh mì có một tờ giấy: số điện thoại cá nhân, v
 (window.SDATA = window.SDATA || {})['bac-si'] = { title: 'Ca trực đêm', days: [
 { t: 'Phòng cấp cứu 3 giờ sáng', s: `
 # 03:20
-N: Thế giới khác: Kang Junki là bác sĩ nội trú khoa cấp cứu. Bạn trẹo chân vì vấp cầu thang lúc tăng ca về khuya. Anh băng chân cho bạn, nhăn mặt suốt.
+N: Thế giới khác: JK là bác sĩ nội trú khoa cấp cứu. Bạn trẹo chân vì vấp cầu thang lúc tăng ca về khuya. Anh băng chân cho bạn, nhăn mặt suốt.
 J: 이 시간까지 야근이요? 회사 이름이 뭐예요? 신고하고 싶네 || Tăng ca tới giờ này à? Công ty em tên gì? Anh muốn báo cáo quá
 ? Bác sĩ cũng trực tới 3 giờ còn gì{+1} / Em quen rồi{+1}
 1| J: ...반박할 수가 없네요 || ...Không cãi được
@@ -69,7 +69,7 @@ J: 일주일 뒤에 재진 오세요. 꼭 || Một tuần sau quay lại tái kh
 `},
 { t: 'Không tái khám', s: `
 # 21:00
-J: 강준기 의사입니다. 재진 안 오셨네요 || Anh là bác sĩ Kang Junki. Em không đến tái khám
+J: 응급의학과 JK 의사입니다. 재진 안 오셨네요 || Anh là bác sĩ JK khoa cấp cứu. Em không đến tái khám
 ? Sao bác sĩ có số em?{+1} / Em bận quá, xin lỗi{+1}
 1| J: 차트에 있잖아요. 의학적인 이유로 연락한 거예요 || Có trong hồ sơ mà. Anh liên lạc vì lí do chuyên môn
 2| J: 바쁜 건 알겠는데 발목은 안 바빠요 || Anh biết em bận, nhưng cổ chân thì không bận

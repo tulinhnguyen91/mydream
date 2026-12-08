@@ -19,7 +19,7 @@ const STORIES = [
   { id: 'dong-nghiep', n: 9, title: 'Đồng nghiệp mới', role: 'Nhân viên mới ngồi bàn bên (thế giới khác)', days: 5,
     syn: 'Thế giới khác: JK chưa từng làm idol, chỉ là nhân viên mới chuyển vào phòng em, ngồi ngay bàn bên. Anh hay quên thẻ ra vào, hát khe khẽ khi tăng ca, và lặng lẽ để một ly americano trên bàn em mỗi sáng thứ Hai. Quy định công ty: không yêu đồng nghiệp cùng phòng.' },
   { id: 'sap-dat', n: 10, title: 'Hôn ước sắp đặt', role: 'Thiếu gia tài phiệt (thế giới khác)', days: 5,
-    syn: 'Thế giới khác: gia đình em và nhà họ Kang ép hai người đính hôn để hợp tác làm ăn. JK lạnh lùng tuyên bố "chỉ là thoả thuận". Nhưng người lạnh lùng ấy lại nhớ em dị ứng tôm và lén đổi món trong mọi bữa tiệc.' },
+    syn: 'Thế giới khác: gia đình em và nhà JK ép hai người đính hôn để hợp tác làm ăn. JK lạnh lùng tuyên bố "chỉ là thoả thuận". Nhưng người lạnh lùng ấy lại nhớ em dị ứng tôm và lén đổi món trong mọi bữa tiệc.' },
   { id: 'tuong-lai', n: 11, title: 'Tin nhắn từ năm 2031', role: 'JK của 5 năm sau', days: 5,
     syn: 'Một số máy lạ nhắn cho em, tự xưng là JK đến từ năm 2031, nói rằng trong tương lai hai người là vợ chồng, và anh cần em thay đổi một quyết định sắp tới. Đùa hay thật? Em có 14 ngày để tìm ra.' },
   { id: 'nguoi-cu', n: 12, title: 'Người cũ', role: 'Bạn trai cũ quay lại sau 5 năm', days: 5,
@@ -27,7 +27,9 @@ const STORIES = [
   { id: 'than-ho-menh', n: 13, title: 'Ngôi sao rơi', role: 'Vì sao hoá thành người (kì ảo)', days: 5,
     syn: 'Kì ảo: đêm mưa sao băng, em ước một điều. Sáng hôm sau, một chàng trai giống hệt idol em thích gõ cửa, tự nhận là vì sao em đã ước. Anh chỉ ở lại được đến khi trăng tròn, và mỗi ngày lại quên đi một điều về bầu trời.' },
   { id: 'da-nang', n: 14, title: 'Mùa hè Đà Nẵng', role: 'Idol trốn đi nghỉ ở Việt Nam', days: 5,
-    syn: 'JK trốn lịch trình, một mình bay sang Đà Nẵng nghỉ ngơi và thuê em làm hướng dẫn viên mà không nói mình là ai. Mười ngày bánh xèo, biển Mỹ Khê, phố cổ Hội An, và một chàng trai lần đầu được sống như người bình thường.' },
+    syn: 'JK trốn lịch trình, một mình bay sang Đà Nẵng nghỉ ngơi và thuê em làm hướng dẫn viên mà không nói mình là ai. Năm ngày bánh xèo, biển Mỹ Khê, phố cổ Hội An, và một chàng trai lần đầu được sống như người bình thường.' },
   { id: 'bac-si', n: 15, title: 'Ca trực đêm', role: 'Bác sĩ cấp cứu (thế giới khác)', days: 5,
-    syn: 'Thế giới khác: JK là bác sĩ nội trú khoa cấp cứu, ít nói, hay nhăn mặt. Em là bệnh nhân bị trẹo chân lúc 3 giờ sáng. Anh dặn em tái khám. Em không tái khám. Anh tự nhắn tin hỏi, "vì lí do chuyên môn".' }
+    syn: 'Thế giới khác: JK là bác sĩ nội trú khoa cấp cứu, ít nói, hay nhăn mặt. Em là bệnh nhân bị trẹo chân lúc 3 giờ sáng. Anh dặn em tái khám. Em không tái khám. Anh tự nhắn tin hỏi, "vì lí do chuyên môn".' },
+  { id: 'bangkok', n: 16, title: 'Va phải anh ở Bangkok', role: 'Idol bị fan đâm sầm vào ở sảnh khách sạn', days: 7,
+    syn: 'Em là fangirl đi làm ở Hà Nội, xin nghỉ phép bay sang Bangkok đu concert của B. Chạy vội qua sảnh khách sạn, em đâm sầm vào một anh đội mũ đen, cả hai ngã nhào, điện thoại em nứt màn hình. Anh nhét vào tay em số điện thoại: "Điện thoại, anh đền." Tối đó xem encore, JK cũng đội một chiếc mũ đen y hệt...' }
 ];

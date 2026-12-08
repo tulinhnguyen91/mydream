@@ -22,7 +22,7 @@ const STORY1 = {
 # 23:41
 N: Lễ trao giải vừa kết thúc. Bạn đang tẩy trang trong xe thì điện thoại rung, số lạ.
 J: 늦은 시간에 미안해. 혹시 {name} 맞아? || Xin lỗi em, anh nhắn muộn quá. Có phải {name} không?
-J: 나 B의 JK, 강준기야. 오늘 시상식에서 같은 줄에 앉아 있었는데 || Anh là JK của nhóm B, Kang Junki. Hôm nay ở lễ trao giải anh ngồi cùng hàng với em
+J: 나 B의 JK야. 오늘 시상식에서 같은 줄에 앉아 있었는데 || Anh là JK của nhóm B. Hôm nay ở lễ trao giải anh ngồi cùng hàng với em
 J: 다름이 아니라, 혹시 귀걸이 한 짝 잃어버리지 않았어? 대기실 앞에서 주웠거든 || Chuyện là, em có làm rơi một chiếc bông tai không? Anh nhặt được trước phòng chờ
 ? Để em xem... không mất gì cả{+1} / Ủa, sao anh có số em?{+1} / Bông tai em vẫn đủ mà{+1}
 1| J: 아 그래? 다행이다. 그럼 스태프한테 맡겨 둘게 || À vậy à? May quá. Thế anh gửi lại cho staff
@@ -656,7 +656,7 @@ J: 내가... 어머니께 인사드려도 될까? 음성 메시지로만 || Anh 
 ? Anh chắc chưa?{+1} / Mẹ em sẽ sốc lắm ㅋㅋ{+1}
 1| J: 확실해. 일주일 내내 연습했어 || Chắc. Anh tập cả tuần rồi
 2| J: 연습했으니까 괜찮아 ㅋㅋ || Anh tập rồi, không sao đâu ㅋㅋ
-V: 0:09 | "Con chào cô ạ. Con là Junki. Con... thương {name} lắm ạ." (JK nói bằng tiếng Việt)
+V: 0:09 | "Con chào cô ạ. Con là JK. Con... thương {name} lắm ạ." (JK nói bằng tiếng Việt)
 J: 틀린 데 있어? 50번 연습했어 || Có sai chỗ nào không? Anh tập 50 lần đó
 ? Hoàn hảo luôn{+2} / Chữ "thương" anh đọc thành "thường" ㅋㅋ{+1}
 1| J: 휴... || Phù...

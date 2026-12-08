@@ -301,7 +301,7 @@ function openMemory() {
   $('#mBack').onclick = openSettings;
 }
 function openProfile() {
-  openSheet(`<div class="prof"><div class="av">${AV}</div><div><h3>JK · Kang Junki</h3><span class="tag">강준기 · nhân vật hư cấu</span></div></div>
+  openSheet(`<div class="prof"><div class="av">${AV}</div><div><h3>JK</h3><span class="tag">nhân vật hư cấu</span></div></div>
     <dl><dt>Nhóm</dt><dd>Nhóm nhạc nam B (비), 5 thành viên</dd><dt>Vị trí</dt><dd>Em út, hát chính</dd><dt>Sinh nhật</dt><dd>14/3 (White Day)</dd><dt>Quê</dt><dd>Incheon</dd><dt>Thích</dt><dd>Gym, boxing, vẽ nguệch ngoạc, americano đá, bánh mì mật ong</dd><dt>Ghét</dt><dd>Dưa leo, dậy sớm (nhưng vẫn dậy)</dd><dt>Các anh</dt><dd>Haneul (trưởng nhóm), Dowon, Seojin, Ryu</dd><dt>Bây giờ</dt><dd>${esc(nowDoing())} (Seoul ${seoul().hm})</dd></dl>
     <p class="note">JK và nhóm B là nhân vật hư cấu, không đại diện cho bất kì người thật hay nhóm nhạc có thật nào.</p>`);
 }
