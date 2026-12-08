@@ -238,13 +238,16 @@ async function send(text, hidden) {
   busy = true; const my = runId;
   typing(body, sub, true); sub.textContent = 'đang nhập...';
   try {
-    const r = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: cfg.name || 'em', status: statusText(), memory: jkMem.slice(-40), messages: ai.slice(-30).map(x => ({ r: x.r, t: x.t })) }) });
+    const r = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: cfg.name || 'em', status: statusText(), memory: jkMem.slice(-40), messages: ai.slice(-20).map(x => ({ r: x.r, t: x.t })) }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || ('Lỗi ' + r.status));
-    const reply = { r: 'm', t: takeMem(String(d.text || '...')) || '...', ts: Date.now() }; ai.push(reply); saveAi();
+    let rt = takeMem(String(d.text || '...'));
+    const recentSong = ai.slice(-30).some(x => x.r === 'm' && /\[(?:NHẠC|NHAC|SONG):/i.test(x.t));
+    if (recentSong) rt = rt.split('\n').filter(l => !/\[(?:NHẠC|NHAC|SONG):/i.test(l)).join('\n');
+    const reply = { r: 'm', t: rt || '...', ts: Date.now() }; ai.push(reply); saveAi();
     const es = aiEntries(reply);
     for (let i = 0; i < es.length; i++) {
-      if (i) { typing(body, sub, true); await wait(Math.min(400 + es[i].t.length * 25, 2200)); }
+      if (i) { typing(body, sub, true); await wait(Math.min(250 + es[i].t.length * 10, 1000)); }
       if (my !== runId) break;
       typing(body, sub, false); add(body, es[i]);
     }
